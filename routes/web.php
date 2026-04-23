@@ -75,6 +75,8 @@ Route::middleware(['auth', 'force.password.change', 'auth.membership'])->group(f
 | PROFILE (LIVEWIRE, NO BREEZE CONTROLLER)
 |--------------------------------------------------------------------------
 */
+
+
 Route::middleware(['auth', 'force.password.change'])
     ->prefix('profile')
     ->name('profile.')
