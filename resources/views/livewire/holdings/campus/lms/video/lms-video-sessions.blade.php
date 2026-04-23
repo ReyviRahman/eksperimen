@@ -1,4 +1,4 @@
-<x-ui.sccr-card>
+<x-sccr-card>
     <h2 class="text-xl font-bold mb-4">Sesi Video Aktif</h2>
 
     <p><strong>Room:</strong> {{ $room->name }}</p>

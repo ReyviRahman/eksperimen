@@ -1,5 +1,5 @@
 <x-sccr-layout>
-    <x-ui.sccr-card title="Modul Kuis LMS">
+    <x-sccr-card title="Modul Kuis LMS">
 
         {{-- Navigasi atau ringkasan kuis --}}
         <div class="mb-6">

@@ -1,4 +1,4 @@
-<x-ui.sccr-card wire:key="students-table" transparent>
+<x-sccr-card wire:key="students-table" transparent>
 
     {{-- Header --}}
     <div class="relative px-8 py-1 bg-blue-500/60 rounded-b-3xl shadow-lg overflow-hidden">
@@ -10,11 +10,11 @@
             </div>
 
             <div class="flex items-center space-x-3">
-                <x-ui.sccr-button wire:click="openCreateModal" variant="primary">
+                <x-sccr-button wire:click="openCreateModal" variant="primary">
                     Tambah Data
                 </x-sccr-button>
 
-                <x-ui.sccr-button wire:click="openCreateAddModal" variant="primary">
+                <x-sccr-button wire:click="openCreateAddModal" variant="primary">
                     Quick Add
                 </x-sccr-button>
             </div>
@@ -23,7 +23,7 @@
 
         <div class="px-4 flex justify-between items-center">
             <div class="text-sm">
-                <x-ui.sccr-breadcrumb :items="[
+                <x-sccr-breadcrumb :items="[
                     ['label' => 'Main Dashboard', 'url' => route('dashboard')],
                     ['label' => 'Campus', 'url' => route('dashboard.campus')],
                     ['label' => 'SIAKAD', 'url' => route('dashboard.siakad')],
@@ -56,36 +56,36 @@
 
         <div class="flex flex-wrap items-center gap-3 flex-1">
 
-            <x-ui.sccr-input name="search" wire:model.blur="search" placeholder="Cari Nama, NIM, Prodi, Fakultas"
+            <x-sccr-input name="search" wire:model.blur="search" placeholder="Cari Nama, NIM, Prodi, Fakultas"
                 class="w-64" />
 
             {{-- Filter Fakultas --}}
-            <x-ui.sccr-select name="fakultas_id" wire:model.defer="fakultas_id" :options="$faculties" label="Fakultas"
+            <x-sccr-select name="fakultas_id" wire:model.defer="fakultas_id" :options="$faculties" label="Fakultas"
                 class="w-40" />
 
             {{-- Filter Prodi --}}
-            <x-ui.sccr-select name="prodi_id" wire:model.defer="prodi_id" :options="$studyPrograms" label="Prodi"
+            <x-sccr-select name="prodi_id" wire:model.defer="prodi_id" :options="$studyPrograms" label="Prodi"
                 class="w-40" />
 
             {{-- Tahun Masuk --}}
-            <x-ui.sccr-select name="tahun_masuk" wire:model.defer="tahun_masuk" :options="$entryYearOptions" label="Tahun Masuk"
+            <x-sccr-select name="tahun_masuk" wire:model.defer="tahun_masuk" :options="$entryYearOptions" label="Tahun Masuk"
                 class="w-32" />
 
             {{-- Status --}}
-            <x-ui.sccr-select name="student_status" wire:model.defer="student_status" :options="$statusOptions" class="w-32" />
+            <x-sccr-select name="student_status" wire:model.defer="student_status" :options="$statusOptions" class="w-32" />
 
-            <x-ui.sccr-button type="submit" variant="primary">Cari</x-sccr-button>
+            <x-sccr-button type="submit" variant="primary">Cari</x-sccr-button>
 
-            <x-ui.sccr-button type="button" wire:click="clearFilters" variant="secondary">
+            <x-sccr-button type="button" wire:click="clearFilters" variant="secondary">
                 Clear Query
             </x-sccr-button>
 
-            <x-ui.sccr-button type="button" wire:click="exportFiltered" variant="success"
+            <x-sccr-button type="button" wire:click="exportFiltered" variant="success"
                 class="bg-green-600 hover:bg-green-700 text-white">
                 📊 Export Filtered
             </x-sccr-button>
 
-            <x-ui.sccr-button type="button" wire:click="exportSelected" variant="info"
+            <x-sccr-button type="button" wire:click="exportSelected" variant="info"
                 class="bg-blue-600 hover:bg-blue-700 text-white" :disabled="count($selectedStudents) === 0">
                 📥 Export Selected ({{ count($selectedStudents) }})
             </x-sccr-button>
@@ -95,7 +95,7 @@
         {{-- Per halaman --}}
         <div class="flex flex-col items-start w-20">
             <span class="text-sm pb-1">Show Data:</span>
-            <x-ui.sccr-select name="perPage" wire:model="perPage" :options="[10 => '10', 25 => '25', 50 => '50', 100 => '100']" class="w-full text-sm py-1" />
+            <x-sccr-select name="perPage" wire:model="perPage" :options="[10 => '10', 25 => '25', 50 => '50', 100 => '100']" class="w-full text-sm py-1" />
         </div>
 
     </form>
@@ -229,7 +229,7 @@
 
     {{-- Modal Detail/Edit --}}
     @if ($showModal && $selectedStudent)
-        <x-ui.sccr-modal :show="$showModal" maxWidth="3xl">
+        <x-sccr-modal :show="$showModal" maxWidth="3xl">
             @if ($modalMode === 'detail')
                 @include('livewire.holdings.campus.siakad.student.student-show', [
                     'student' => $selectedStudent,
@@ -243,14 +243,14 @@
 
     {{-- Modal Create --}}
     @if ($showCreateModal)
-        <x-ui.sccr-modal :show="$showCreateModal" title="Tambah Data Mahasiswa" maxWidth="2xl">
+        <x-sccr-modal :show="$showCreateModal" title="Tambah Data Mahasiswa" maxWidth="2xl">
             @livewire('holdings.campus.siakad.student.student-create', [], key('create-' . now()->timestamp))
         </x-sccr-modal>
     @endif
 
     {{-- Modal Quick Add --}}
     @if ($showCreateAddModal)
-        <x-ui.sccr-modal :show="$showCreateAddModal" title="Quick Add Mahasiswa" maxWidth="2xl">
+        <x-sccr-modal :show="$showCreateAddModal" title="Quick Add Mahasiswa" maxWidth="2xl">
             @livewire('holdings.campus.siakad.student.students-create-quick', [], key('quick-create-' . now()->timestamp))
         </x-sccr-modal>
     @endif

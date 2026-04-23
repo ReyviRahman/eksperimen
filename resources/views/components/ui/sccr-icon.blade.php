@@ -65,4 +65,14 @@
     🚀
 @elseif ($name === 'printselected')
     🗃️
+    @elseif ($name === 'truck')
+    🚛
+        @elseif ($name === 'no')
+    ❌
+       @elseif ($name === 'paper')
+    📝
+@elseif ($name === 'columns')
+    📋
+@elseif ($name === 'refresh')
+    🔁
 @endif

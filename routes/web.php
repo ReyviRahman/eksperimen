@@ -4,8 +4,6 @@ use App\Http\Controllers\SSO\QRController;
 use App\Livewire\Bod\EmployeeDashboard;
 use App\Livewire\Bod\FinanceDashboard;
 use App\Livewire\Bod\InventarisDashboard;
-use App\Livewire\Employee\EmployeeDashboard as EmployeePersonalDashboard;
-use App\Livewire\Holdings\Hq\Sdm\Hr\AbsensiScanner;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,18 +12,6 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', fn () => redirect()->route('dashboard'))
-    ->middleware('auth');
-
-/*
-|--------------------------------------------------------------------------
-| PUBLIC - ABSENSI SCANNER (Kiosk Mode)
-|--------------------------------------------------------------------------
-*/
-Route::get('/absensi/scanner', AbsensiScanner::class)
-    ->name('absensi.scanner');
-
-Route::get('/employee/dashboard', EmployeePersonalDashboard::class)
-    ->name('employee.dashboard')
     ->middleware('auth');
 
 /*
@@ -68,6 +54,7 @@ Route::middleware(['auth', 'force.password.change', 'auth.membership'])->group(f
     require __DIR__.'/holdings/hq/sdm.php';
     require __DIR__.'/holdings/hq/finance.php';
     require __DIR__.'/holdings/campus/campus.php';
+    require __DIR__.'/holdings/resto/resto.php';
 });
 
 /*

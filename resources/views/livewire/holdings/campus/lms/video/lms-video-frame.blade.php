@@ -1,4 +1,4 @@
-<x-ui.sccr-card wire:key="lms-video-frame">
+<x-sccr-card wire:key="lms-video-frame">
 
     {{-- Header --}}
     <div class="relative py-4 bg-gray-800 rounded-b-3xl shadow-lg text-white z-10">
@@ -7,7 +7,7 @@
             <p class="text-lg">Room: <strong>{{ $room->name }}</strong></p>
         </div>
 
-        <x-ui.sccr-breadcrumb :items="[
+        <x-sccr-breadcrumb :items="[
             ['label' => 'Dashboard LMS', 'url' => route('dashboard.lms-main')],
             // ['label' => 'Video Room', 'url' => route('holdings.campus.lms.room.video', $room->id)],
         ]" />

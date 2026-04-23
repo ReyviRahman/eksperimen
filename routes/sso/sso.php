@@ -53,5 +53,3 @@ Route::prefix('sso')
             ->name('users.roles')
             ->middleware(\App\Http\Middleware\AuthorizePermission::class.':SSO_USER_UPDATE');
     });
-
-    require __DIR__.'/devtools.php';

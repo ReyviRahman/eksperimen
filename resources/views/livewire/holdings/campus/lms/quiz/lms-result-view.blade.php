@@ -1,4 +1,4 @@
-<x-ui.sccr-card wire:key="lms-result-view">
+<x-sccr-card wire:key="lms-result-view">
 
     {{-- Header --}}
     <div class="relative py-4 bg-green-600 rounded-b-3xl shadow-lg text-white z-10">
@@ -7,7 +7,7 @@
             <p class="text-lg">Judul: <strong>{{ $quiz->title }}</strong></p>
         </div>
 
-        <x-ui.sccr-breadcrumb :items="[
+        <x-sccr-breadcrumb :items="[
             ['label' => 'Dashboard LMS', 'url' => route('dashboard.lms-main')],
             // ['label' => 'Room', 'url' => route('holdings.campus.lms.room.manage', $quiz->room_id)],
             // ['label' => 'Hasil Kuis', 'url' => route('holdings.campus.lms.quiz.result', $quiz->id)],

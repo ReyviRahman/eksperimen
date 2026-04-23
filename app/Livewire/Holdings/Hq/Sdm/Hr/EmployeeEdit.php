@@ -8,10 +8,7 @@ use App\Models\Holding;
 use App\Models\Holdings\Hq\Sdm\Hr\Emp_Employee;
 use App\Models\Holdings\Hq\Sdm\Hr\Emp_JobTitle;
 use App\Models\Holdings\Hq\Sdm\Hr\Emp_Position;
-use App\Services\Devices\Provision\EmployeeDeviceProvisionOrchestratorService;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
@@ -85,20 +82,6 @@ class EmployeeEdit extends Component
 
     public ?string $nama_bank = null;
 
-    public ?bool $is_attendance_required = true;
-
-    public ?bool $is_multi_location_attendance_allowed = false;
-
-    public ?bool $is_company_snack_eligible = true;
-
-    public ?bool $is_company_lunch_eligible = true;
-
-    public ?float $daily_lunch_budget = 0;
-
-    public ?float $daily_snack_budget = 0;
-
-    public ?string $meal_deduction_method = 'auto_deduct';
-
     public bool $showCancelConfirm = false;
 
     // overlay support (biar konsisten dengan Inventaris)
@@ -167,14 +150,6 @@ class EmployeeEdit extends Component
         $this->no_rekening = $e->no_rekening;
         $this->pemilik_rekening = $e->pemilik_rekening;
         $this->nama_bank = $e->nama_bank;
-
-        $this->is_attendance_required = $e->is_attendance_required ?? true;
-        $this->is_multi_location_attendance_allowed = $e->is_multi_location_attendance_allowed ?? false;
-        $this->is_company_snack_eligible = $e->is_company_snack_eligible ?? true;
-        $this->is_company_lunch_eligible = $e->is_company_lunch_eligible ?? true;
-        $this->daily_lunch_budget = (float) ($e->daily_lunch_budget ?? 0);
-        $this->daily_snack_budget = (float) ($e->daily_snack_budget ?? 0);
-        $this->meal_deduction_method = $e->meal_deduction_method ?? 'auto_deduct';
     }
 
     protected function rules(): array
@@ -235,98 +210,53 @@ class EmployeeEdit extends Component
     {
         $this->validate();
 
-        $before = Emp_Employee::query()
-            ->where('nip', $this->nip_original)
-            ->firstOrFail();
+        Emp_Employee::where('nip', $this->nip_original)->update([
+            'nip' => $this->nip,
+            'gelar_depan' => $this->gelar_depan,
+            'nama' => $this->nama,
+            'gelar_belakang' => $this->gelar_belakang,
 
-        $oldNip = (string) $before->nip;
-        $newNip = (string) $this->nip;
+            'holding_id' => $this->holding_id,
+            'department_id' => $this->department_id,
+            'division_id' => $this->division_id,
+            'position_id' => $this->position_id,
+            'job_title_id' => $this->job_title_id,
 
-        // hanya field yang relevan ke Hikvision
-        $provisionRelevantChanged =
-            $oldNip !== $newNip
-            || (string) ($before->nama ?? '') !== (string) ($this->nama ?? '')
-            || (int) ($before->holding_id ?? 0) !== (int) ($this->holding_id ?? 0)
-            || (string) ($before->employee_status ?? '') !== (string) ($this->employee_status ?? '');
+            'tanggal_join' => $this->tanggal_join,
+            'employee_status' => $this->employee_status,
+            'employee_code' => $this->employee_code,
 
-        DB::transaction(function () use ($oldNip, $newNip, $provisionRelevantChanged) {
-            Emp_Employee::where('nip', $this->nip_original)->update([
-                'nip' => $this->nip,
-                'gelar_depan' => $this->gelar_depan,
-                'nama' => $this->nama,
-                'gelar_belakang' => $this->gelar_belakang,
+            'alamat_asal' => $this->alamat_asal,
+            'kota_asal' => $this->kota_asal,
+            'alamat_domisili' => $this->alamat_domisili,
+            'kota_domisili' => $this->kota_domisili,
 
-                'holding_id' => $this->holding_id,
-                'department_id' => $this->department_id,
-                'division_id' => $this->division_id,
-                'position_id' => $this->position_id,
-                'job_title_id' => $this->job_title_id,
+            'jenis_kelamin' => $this->jenis_kelamin,
+            'status_perkawinan' => $this->status_perkawinan,
+            'agama' => $this->agama,
+            'gol_darah' => $this->gol_darah,
 
-                'tanggal_join' => $this->tanggal_join,
-                'employee_status' => $this->employee_status,
-                'employee_code' => $this->employee_code,
+            'tempat_lahir' => $this->tempat_lahir,
+            'tanggal_lahir' => $this->tanggal_lahir,
 
-                'alamat_asal' => $this->alamat_asal,
-                'kota_asal' => $this->kota_asal,
-                'alamat_domisili' => $this->alamat_domisili,
-                'kota_domisili' => $this->kota_domisili,
+            'pendidikan' => $this->pendidikan,
+            'jurusan' => $this->jurusan,
 
-                'jenis_kelamin' => $this->jenis_kelamin,
-                'status_perkawinan' => $this->status_perkawinan,
-                'agama' => $this->agama,
-                'gol_darah' => $this->gol_darah,
+            'email' => $this->email,
+            'no_hp' => $this->no_hp,
+            'no_ektp' => $this->no_ektp,
+            'npwp' => $this->npwp,
+            'kis' => $this->kis,
+            'bpjs_tk' => $this->bpjs_tk,
 
-                'tempat_lahir' => $this->tempat_lahir,
-                'tanggal_lahir' => $this->tanggal_lahir,
-
-                'pendidikan' => $this->pendidikan,
-                'jurusan' => $this->jurusan,
-
-                'email' => $this->email,
-                'no_hp' => $this->no_hp,
-                'no_ektp' => $this->no_ektp,
-                'npwp' => $this->npwp,
-                'kis' => $this->kis,
-                'bpjs_tk' => $this->bpjs_tk,
-
-                'no_rekening' => $this->no_rekening,
-                'pemilik_rekening' => $this->pemilik_rekening,
-                'nama_bank' => $this->nama_bank,
-                'is_attendance_required' => $this->is_attendance_required,
-                'is_multi_location_attendance_allowed' => $this->is_multi_location_attendance_allowed,
-                'is_company_snack_eligible' => $this->is_company_snack_eligible,
-                'is_company_lunch_eligible' => $this->is_company_lunch_eligible,
-                'daily_lunch_budget' => $this->daily_lunch_budget,
-                'daily_snack_budget' => $this->daily_snack_budget,
-                'meal_deduction_method' => $this->meal_deduction_method,
-            ]);
-
-            if ($provisionRelevantChanged) {
-                $targetNips = array_values(array_unique(array_filter([
-                    $oldNip,
-                    $newNip,
-                ])));
-
-                DB::afterCommit(function () use ($targetNips) {
-                    foreach ($targetNips as $targetNip) {
-                        try {
-                            $result = app(EmployeeDeviceProvisionOrchestratorService::class)
-                                ->processEmployeeNow((string) $targetNip, 20);
-
-                            Log::info('EMPLOYEE_IMMEDIATE_PROVISION_RESULT', $result);
-                        } catch (\Throwable $e) {
-                            Log::error('EMPLOYEE_IMMEDIATE_PROVISION_ERROR', [
-                                'employee_nip' => (string) $targetNip,
-                                'message' => $e->getMessage(),
-                            ]);
-                        }
-                    }
-                });
-            }
-        });
+            'no_rekening' => $this->no_rekening,
+            'pemilik_rekening' => $this->pemilik_rekening,
+            'nama_bank' => $this->nama_bank,
+        ]);
 
         $this->nip_original = $this->nip;
 
+        // overlay pattern (Inventaris style)
         if ($this->asOverlay) {
             $this->dispatch('emp-employee-updated', nip: (string) $this->nip);
             $this->dispatch('emp-employee-overlay-close');
@@ -334,7 +264,7 @@ class EmployeeEdit extends Component
             return null;
         }
 
-        session()->flash('success', 'Data karyawan berhasil diperbarui. Provisioning device diproses.');
+        session()->flash('success', 'Data karyawan berhasil diperbarui!');
 
         return null;
     }

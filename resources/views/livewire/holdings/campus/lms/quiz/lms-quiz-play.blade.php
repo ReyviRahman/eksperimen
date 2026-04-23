@@ -1,4 +1,4 @@
-<x-ui.sccr-card wire:key="lms-quiz-play">
+<x-sccr-card wire:key="lms-quiz-play">
 
     {{-- Header --}}
     <div class="relative py-4 bg-red-600 rounded-b-3xl shadow-lg text-white z-10">
@@ -7,7 +7,7 @@
             <p class="text-lg">Judul: <strong>{{ $quiz->title }}</strong></p>
         </div>
 
-        <x-ui.sccr-breadcrumb :items="[
+        <x-sccr-breadcrumb :items="[
             ['label' => 'Dashboard LMS', 'url' => route('dashboard.lms-main')],
             // ['label' => 'Kuis', 'url' => route('holdings.campus.lms.quiz.play', $quiz->id)],
         ]" />
@@ -29,13 +29,13 @@
                         </label>
                     @endforeach
                 @else
-                    <x-ui.sccr-input type="textarea" wire:model.defer="answers.{{ $question->id }}"
+                    <x-sccr-input type="textarea" wire:model.defer="answers.{{ $question->id }}"
                         placeholder="Jawaban Anda..." />
                 @endif
             </div>
         @endforeach
 
-        <x-ui.sccr-button wire:click="submitQuiz" variant="primary">Kirim Jawaban</x-sccr-button>
+        <x-sccr-button wire:click="submitQuiz" variant="primary">Kirim Jawaban</x-sccr-button>
 
         @if ($submitted)
             <div class="text-green-600 font-semibold mt-4">

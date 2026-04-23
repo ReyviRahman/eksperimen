@@ -5,7 +5,7 @@
                 {{ session('success') }}
             </div>
         @endif
-        <x-ui.sccr-modal-layout title="Edit Data Karyawan" :groups="[
+        <x-sccr-modal-layout title="Edit Data Karyawan" :groups="[
             'tab1' => 'Data Pribadi',
             'tab2' => 'Alamat & Info',
             'tab3' => 'Kontak & BPJS',
@@ -41,7 +41,7 @@
             </x-slot>
 
         </x-sccr-modal-layout>
-        <x-ui.sccr-toast :show="$showCancelConfirm" type="warning" message="Yakin batal tambah data?" />
+        <x-sccr-toast :show="$showCancelConfirm" type="warning" message="Yakin batal tambah data?" />
 
         @if ($showCancelConfirm)
             <div class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">

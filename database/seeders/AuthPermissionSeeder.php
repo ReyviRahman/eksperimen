@@ -12,20 +12,12 @@ class AuthPermissionSeeder extends Seeder
      */
     public function run(): void
     {
-        $permissions = [
+        DB::table('auth_permissions')->insert([
             ['code' => 'INV_VIEW', 'module_code' => '01005'],
             ['code' => 'INV_CREATE', 'module_code' => '01005'],
             ['code' => 'INV_UPDATE', 'module_code' => '01005'],
             ['code' => 'INV_DELETE', 'module_code' => '01005'],
-            ['code' => 'INV_MASTER', 'module_code' => '01005'],
-            ['code' => 'ABS_HRD_MONITOR', 'module_code' => '01001'],
-        ];
-
-        foreach ($permissions as $permission) {
-            DB::table('auth_permissions')->updateOrInsert(
-                ['code' => $permission['code'], 'module_code' => $permission['module_code']],
-                ['updated_at' => now()]
-            );
-        }
+            ['code' => 'INV_MASTER', 'module_code' => '01005'], // holding, lokasi, dll
+        ]);
     }
 }

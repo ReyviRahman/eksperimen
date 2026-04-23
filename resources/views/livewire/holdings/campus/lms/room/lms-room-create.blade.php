@@ -1,4 +1,4 @@
-<x-ui.sccr-card wire:key="lms-room-create">
+<x-sccr-card wire:key="lms-room-create">
 
     {{-- Background --}}
     <div class="fixed top-0 opacity-30 -z-10">
@@ -15,7 +15,7 @@
 
         {{-- Breadcrumb --}}
         <div class="text-sm px-4 mt-2">
-            <x-ui.sccr-breadcrumb :items="[
+            <x-sccr-breadcrumb :items="[
                 ['label' => 'Main Dashboard', 'url' => route('dashboard')],
                 ['label' => 'Campus', 'url' => route('dashboard.campus')],
                 ['label' => 'LMS', 'url' => route('dashboard.lms-main')],
@@ -26,32 +26,32 @@
 
     {{-- Form --}}
     <form wire:submit.prevent="save" class="grid grid-cols-1 gap-4 px-4 py-6 max-w-xl">
-        <x-ui.sccr-input name="name" wire:model.defer="name" label="Nama Room"
+        <x-sccr-input name="name" wire:model.defer="name" label="Nama Room"
             placeholder="Contoh: Pemrograman Web A" />
         @error('name')
             <span class="text-red-600 text-sm">{{ $message }}</span>
         @enderror
 
-        <x-ui.sccr-input name="kurikulum" wire:model.defer="kurikulum" label="Kurikulum" placeholder="Contoh: RPL 2025" />
+        <x-sccr-input name="kurikulum" wire:model.defer="kurikulum" label="Kurikulum" placeholder="Contoh: RPL 2025" />
         @error('kurikulum')
             <span class="text-red-600 text-sm">{{ $message }}</span>
         @enderror
 
-        <x-ui.sccr-input name="semester" wire:model.defer="semester" label="Semester"
+        <x-sccr-input name="semester" wire:model.defer="semester" label="Semester"
             placeholder="Contoh: Ganjil 2025/2026" />
         @error('semester')
             <span class="text-red-600 text-sm">{{ $message }}</span>
         @enderror
 
-        <x-ui.sccr-input type="number" name="max_participants" wire:model.defer="max_participants" label="Max Peserta"
+        <x-sccr-input type="number" name="max_participants" wire:model.defer="max_participants" label="Max Peserta"
             placeholder="Default: 10000" />
         @error('max_participants')
             <span class="text-red-600 text-sm">{{ $message }}</span>
         @enderror
 
         <div class="flex gap-3 mt-4">
-            <x-ui.sccr-button type="submit" variant="primary">Buat Room</x-sccr-button>
-            <x-ui.sccr-button type="button" wire:click="$reset" variant="secondary">Reset</x-sccr-button>
+            <x-sccr-button type="submit" variant="primary">Buat Room</x-sccr-button>
+            <x-sccr-button type="button" wire:click="$reset" variant="secondary">Reset</x-sccr-button>
         </div>
 
         @if (session()->has('success'))

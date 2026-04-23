@@ -19,24 +19,24 @@
 
         <!-- NIP -->
         <div>
-            <x-ui.sccr-input-label for="nip" :value="__('NIP')" />
+            <x-sccr-input-label for="nip" :value="__('NIP')" />
             <x-sccr-text-input id="nip" type="text"
                 class="mt-1 block w-full text-white bg-gray-100 dark:bg-gray-800" :value="Auth::user()->employee_nip" disabled />
         </div>
 
         <!-- Nama Karyawan -->
         <div class="mt-4">
-            <x-ui.sccr-input-label for="nama" :value="__('Nama')" />
+            <x-sccr-input-label for="nama" :value="__('Nama')" />
             <x-sccr-text-input id="nama" type="text"
                 class="mt-1 block w-full text-white bg-gray-100 dark:bg-gray-800" :value="Auth::user()->employees->nama ?? '-'" disabled />
         </div>
 
         <!-- Email -->
         <div>
-            <x-ui.sccr-input-label for="email" :value="__('Email')" />
+            <x-sccr-input-label for="email" :value="__('Email')" />
             <x-sccr-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)"
                 required autocomplete="username" />
-            <x-ui.sccr-input-error class="mt-2" :messages="$errors->get('email')" />
+            <x-sccr-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && !$user->hasVerifiedEmail())
                 <div>

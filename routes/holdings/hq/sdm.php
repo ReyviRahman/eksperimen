@@ -1,7 +1,18 @@
 <?php
 
-use App\Livewire\Holdings\Hq\Sdm\Hr\EmployeeAffairs;
 use App\Livewire\Holdings\Hq\Sdm\Hr\EmployeeCreate;
+/*
+|--------------------------------------------------------------------------
+| HOLDING HQ → SDM
+|--------------------------------------------------------------------------
+*/
+
+/*
+|--------------------------------------------------------------------------
+| HR → EMPLOYEE
+| Module Code : 01001
+|--------------------------------------------------------------------------
+*/
 use App\Livewire\Holdings\Hq\Sdm\Hr\EmployeeEdit;
 use App\Livewire\Holdings\Hq\Sdm\Hr\EmployeeShow;
 use App\Livewire\Holdings\Hq\Sdm\Hr\EmployeeTable;
@@ -33,17 +44,10 @@ Route::prefix('holdings/hq/sdm/hr')
             ->name('employee-show')
             ->middleware('authorize.permission:EMP_VIEW')
             ->where('nip', '[^/]+');
-
-        // AFFAIRS (unlock/resign/cuti)
-        Route::get('/{nip}/affairs', EmployeeAffairs::class)
-            ->name('employee-affairs')
-            ->middleware('authorize.permission:EMP_VIEW')
-            ->where('nip', '[^/]+');
     });
 
 use App\Livewire\Holdings\Hq\Sdm\Hr\AbsensiManager;
-use App\Livewire\Holdings\Hq\Sdm\Hr\AbsensiMonitoring;
-use App\Livewire\Holdings\Hq\Sdm\Hr\AbsensiPwa;
+use App\Livewire\Holdings\Hq\Sdm\Hr\AbsensiPwaManager;
 
 Route::prefix('holdings/hq/sdm/hr/absensi')
     ->name('holdings.hq.sdm.hr.absensi.')
@@ -52,14 +56,15 @@ Route::prefix('holdings/hq/sdm/hr/absensi')
         Route::get('/', AbsensiManager::class)
             ->name('index')
             ->middleware('authorize.permission:ABS_VIEW');
+    });
 
-        Route::get('/monitoring', AbsensiMonitoring::class)
-            ->name('monitoring')
-            ->middleware('authorize.permission:ABS_HRD_MONITOR');
-
-        Route::get('/pwa', AbsensiPwa::class)
-            ->name('pwa')
-            ->middleware('authorize.permission:ABS_CREATE');
+Route::prefix('holdings/hq/sdm/hr/absensi-pwa')
+    ->name('holdings.hq.sdm.hr.absensi-pwa.')
+    ->middleware('authorize.module:01001')
+    ->group(function () {
+        Route::get('/', AbsensiPwaManager::class)
+            ->name('index')
+            ->middleware('authorize.permission:ABS_VIEW');
     });
 
 /*

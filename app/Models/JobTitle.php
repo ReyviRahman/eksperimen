@@ -9,7 +9,12 @@ class JobTitle extends Model
 {
     use HasFactory;
 
-    protected $table = 'emp_job_titles';
-
     protected $fillable = ['name', 'description'];
+
+    public function employees()
+    {
+        return $this->belongsToMany(Employee::class, 'employee_job_title')
+            ->withPivot('holding_id')
+            ->withTimestamps();
+    }
 }

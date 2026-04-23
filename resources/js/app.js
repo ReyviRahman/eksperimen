@@ -1,9 +1,10 @@
 import "./bootstrap";
 
 // Livewire v3 otomatis menangani Alpine.
-// Jika butuh akses global dan bootstrap.js memang sudah memuat Alpine:
+// Jika Anda butuh akses ke Alpine di console/script lain, gunakan ini:
 document.addEventListener("livewire:init", () => {
-    if (window.Alpine) {
-        window.Alpine = window.Alpine;
-    }
+    window.Alpine = Alpine;
 });
+
+import { livewire_hot_reload } from "virtual:livewire-hot-reload";
+livewire_hot_reload();

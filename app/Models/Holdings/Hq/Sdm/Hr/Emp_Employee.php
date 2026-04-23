@@ -25,26 +25,15 @@ class Emp_Employee extends Model
     protected $casts = [
         'tanggal_join' => 'date',
         'tanggal_lahir' => 'date',
-        'tanggal_keluar' => 'date',
         'holding_id' => 'integer',
         'department_id' => 'integer',
         'division_id' => 'integer',
         'position_id' => 'integer',
         'job_title_id' => 'integer',
-        'daily_lunch_budget' => 'decimal:2',
-        'daily_snack_budget' => 'decimal:2',
-        'is_attendance_required' => 'boolean',
-        'is_multi_location_attendance_allowed' => 'boolean',
-        'is_company_snack_eligible' => 'boolean',
-        'is_company_lunch_eligible' => 'boolean',
-        'is_deleted' => 'boolean',
     ];
 
     protected $fillable = [
         'nip',
-        'person_uuid',
-        'source_company_db',
-        'home_company_db',
         'gelar_depan',
         'nama',
         'gelar_belakang',
@@ -52,15 +41,12 @@ class Emp_Employee extends Model
         'holding_id',
         'department_id',
         'division_id',
-        'org_scope_level',
         'position_id',
         'job_title_id',
         'job_title',
 
         'tanggal_join',
         'employee_status',
-        'jenis_keluar',
-        'tanggal_keluar',
         'employee_code',
 
         'alamat_asal',
@@ -89,17 +75,6 @@ class Emp_Employee extends Model
         'no_rekening',
         'pemilik_rekening',
         'nama_bank',
-
-        'is_attendance_required',
-        'is_multi_location_attendance_allowed',
-        'attendance_note',
-        'is_company_snack_eligible',
-        'is_company_lunch_eligible',
-        'daily_lunch_budget',
-        'daily_snack_budget',
-        'meal_deduction_method',
-
-        'is_deleted',
 
         // optional:
         // 'foto',
@@ -133,23 +108,9 @@ class Emp_Employee extends Model
 
     public function jobTitles()
     {
+        // pivot sudah diprefix emp_
         return $this->belongsToMany(Emp_JobTitle::class, 'emp_employee_job_title', 'employee_nip', 'job_title_id')
             ->withPivot(['holding_id'])
             ->withTimestamps();
-    }
-
-    public function cards()
-    {
-        return $this->hasMany(Emp_EmployeeCard::class, 'employee_nip', 'nip');
-    }
-
-    public function activeCards()
-    {
-        return $this->hasMany(Emp_EmployeeCard::class, 'employee_nip', 'nip')->where('is_active', 1);
-    }
-
-    public function attendanceLogs()
-    {
-        return $this->hasMany(Emp_AttendanceLog::class, 'employee_nip', 'nip');
     }
 }

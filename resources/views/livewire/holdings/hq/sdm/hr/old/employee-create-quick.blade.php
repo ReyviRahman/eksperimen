@@ -104,26 +104,26 @@
 
         {{-- NIP (Menggunakan x-sccr-input) --}}
         {{-- Atribut required ditambahkan melalui prop :required="true" --}}
-        <x-ui.sccr-input name="nip" label="NIP" wire:model="nip" :required="true"
+        <x-sccr-input name="nip" label="NIP" wire:model="nip" :required="true"
             placeholder="Contoh: 20180205 1 001" />
 
         {{-- Nama (Menggunakan x-sccr-input) --}}
-        <x-ui.sccr-input name="nama" label="Nama" wire:model="nama" :required="true" placeholder="Nama lengkap" />
+        <x-sccr-input name="nama" label="Nama" wire:model="nama" :required="true" placeholder="Nama lengkap" />
 
         {{-- Holding (Menggunakan x-sccr-select) --}}
         {{-- Variabel $holdings, $departments, $positions diasumsikan sudah berupa objek koleksi (Model) di Livewire Component. --}}
         {{-- Kita perlu mengubah koleksi objek menjadi array key=>value untuk x-sccr-select. --}}
-        <x-ui.sccr-select name="holding_id" label="Holding" wire:model="holding_id" :required="true" :options="$holdings->pluck('name', 'id')->toArray()" />
+        <x-sccr-select name="holding_id" label="Holding" wire:model="holding_id" :required="true" :options="$holdings->pluck('name', 'id')->toArray()" />
 
         {{-- Department (Menggunakan x-sccr-select) --}}
-        <x-ui.sccr-select name="department_id" label="Departemen" wire:model="department_id" :required="true"
+        <x-sccr-select name="department_id" label="Departemen" wire:model="department_id" :required="true"
             :options="$departments->pluck('name', 'id')->toArray()" />
 
         {{-- Position (Menggunakan x-sccr-select) --}}
-        <x-ui.sccr-select name="position_id" label="Posisi" wire:model="position_id" :required="true" :options="$positions->pluck('title', 'id')->toArray()" />
+        <x-sccr-select name="position_id" label="Posisi" wire:model="position_id" :required="true" :options="$positions->pluck('title', 'id')->toArray()" />
 
         {{-- Tanggal Join (Menggunakan x-sccr-input type="date") --}}
-        <x-ui.sccr-input name="tanggal_join" label="Tanggal Join" wire:model="tanggal_join" type="date"
+        <x-sccr-input name="tanggal_join" label="Tanggal Join" wire:model="tanggal_join" type="date"
             :required="true" />
 
         <div class="pt-3 flex justify-end space-x-3">
@@ -138,7 +138,7 @@
             </button>
         </div>
 
-        <x-ui.sccr-toast :show="$showCancelConfirm" type="warning" message="Yakin batal tambah data?" />
+        <x-sccr-toast :show="$showCancelConfirm" type="warning" message="Yakin batal tambah data?" />
 
         @if ($showCancelConfirm)
             <div class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">

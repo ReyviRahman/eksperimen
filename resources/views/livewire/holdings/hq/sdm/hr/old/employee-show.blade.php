@@ -9,7 +9,7 @@
             </h2>
         </div>
         <div class="mt-6 flex justify-end space-x-3">
-            <x-ui.sccr-button wire:click="closeModal" variant="primary">Kembali</x-sccr-button>
+            <x-sccr-button wire:click="closeModal" variant="primary">Kembali</x-sccr-button>
         </div>
     </div>
 

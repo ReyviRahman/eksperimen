@@ -1,4 +1,4 @@
-<x-ui.sccr-card wire:key="lms-room-manage">
+<x-sccr-card wire:key="lms-room-manage">
 
     {{-- Header --}}
     <div class="relative py-4 bg-teal-600 rounded-b-3xl shadow-lg text-white z-10">
@@ -7,7 +7,7 @@
             <p class="text-lg">Room: <strong>{{ $room->name }}</strong></p>
         </div>
 
-        <x-ui.sccr-breadcrumb :items="[
+        <x-sccr-breadcrumb :items="[
             ['label' => 'Dashboard LMS', 'url' => route('dashboard.lms-main')],
             // ['label' => 'Kelola Room', 'url' => route('holdings.campus.lms.room.manage', $room->id)],
         ]" />
@@ -15,7 +15,7 @@
 
     {{-- Info Room --}}
     <div class="px-4 py-6 space-y-4">
-        <x-ui.sccr-card class="bg-white shadow">
+        <x-sccr-card class="bg-white shadow">
             <h2 class="text-lg font-semibold">Informasi Room</h2>
             <p><strong>Kurikulum:</strong> {{ $room->kurikulum }}</p>
             <p><strong>Semester:</strong> {{ $room->semester }}</p>
@@ -34,7 +34,7 @@
                                 {{ $quiz->end_time->format('d M Y H:i') }}</span>
                         </div>
                         <a href="{{ route('campus.lms.quiz.result', $quiz->id) }}">
-                            <x-ui.sccr-button variant="secondary">Lihat Hasil</x-sccr-button>
+                            <x-sccr-button variant="secondary">Lihat Hasil</x-sccr-button>
                         </a>
                     </div>
                 </li>

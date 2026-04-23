@@ -1,4 +1,4 @@
-{{-- <x-ui.sccr-card wire:key="employee-table"> --}}
+{{-- <x-sccr-card wire:key="employee-table"> --}}
 <x-ui.sccr-card wire:key="employee-table" transparent>
 
     {{-- Header --}}
@@ -14,13 +14,13 @@
 
             <div class="flex items-center space-x-3">
                 {{-- <a href="{{ route('holdings.hq.sdm.hr.employee-create') }}">
-                    <x-ui.sccr-button variant="primary">Tambah Data</x-sccr-button>
+                    <x-sccr-button variant="primary">Tambah Data</x-sccr-button>
                 </a> --}}
 
-                <x-ui.sccr-button wire:click="openCreateModal" variant="primary">
+                <x-sccr-button wire:click="openCreateModal" variant="primary">
                     Tambah Data
                 </x-sccr-button>
-                <x-ui.sccr-button wire:click="openCreateAddModal" variant="primary">
+                <x-sccr-button wire:click="openCreateAddModal" variant="primary">
                     Quick Add
                 </x-sccr-button>
             </div>

@@ -9,7 +9,7 @@
         @endif
 
         {{-- MODAL LAYOUT --}}
-        <x-ui.sccr-modal-layout title="Add New Student" :groups="[
+        <x-sccr-modal-layout title="Add New Student" :groups="[
             'tab1' => 'Personal Data',
             'tab2' => 'Academic Info',
             'tab3' => 'Contact & Address',
@@ -58,7 +58,7 @@
 
 
         {{-- TOAST --}}
-        <x-ui.sccr-toast :show="$showCancelConfirm" type="warning" message="Are you sure you want to cancel adding this student?" />
+        <x-sccr-toast :show="$showCancelConfirm" type="warning" message="Are you sure you want to cancel adding this student?" />
 
 
         {{-- CANCEL CONFIRM MODAL --}}

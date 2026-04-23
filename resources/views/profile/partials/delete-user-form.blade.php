@@ -13,7 +13,7 @@
         {{ __('Delete Account') }}
     </x-sccr-danger-button>
 
-    <x-ui.sccr-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
+    <x-sccr-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
         <form method="POST" action="{{ route('profile.destroy') }}" class="p-6">
             @csrf
             @method('delete')
@@ -27,12 +27,12 @@
             </p>
 
             <div class="mt-6">
-                <x-ui.sccr-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
+                <x-sccr-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
 
                 <x-sccr-text-input id="password" name="password" type="password" class="mt-1 block w-3/4"
                     placeholder="{{ __('Password') }}" />
 
-                <x-ui.sccr-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
+                <x-sccr-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
             </div>
 
             <div class="mt-6 flex justify-end">

@@ -23,16 +23,16 @@ return Application::configure(basePath: dirname(__DIR__))
             'authorize.module' => AuthorizeModule::class,
             'authorize.permission' => AuthorizePermission::class,
 
+            // ✅ sanctum abilities middleware (sesuai docs)
             'abilities' => CheckAbilities::class,
             'ability' => CheckForAnyAbility::class,
             'api.token' => \App\Http\Middleware\ApiTokenGuard::class,
 
+            // ✅ force password change (web)
             'force.password.change' => ForcePasswordChange::class,
+
             'auth.membership' => \App\Http\Middleware\SetAuthMembership::class,
 
-            // NEW: device webhook middleware
-            'device.ip.whitelist' => \App\Http\Middleware\DeviceIpWhitelist::class,
-            'device.webhook.auth' => \App\Http\Middleware\DeviceWebhookAuth::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

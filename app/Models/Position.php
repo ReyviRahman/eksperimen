@@ -9,7 +9,10 @@ class Position extends Model
 {
     use HasFactory;
 
-    protected $table = 'emp_positions';
-
     protected $fillable = ['level', 'title', 'description'];
+
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
 }
